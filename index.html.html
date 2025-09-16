@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"="width=device-width, initial-scale=1.0">
+    <title>Birdie & Partners - Performance Marketing That Moves Metrics</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Hero Section - Using darker, more professional colors */
+        .hero {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="40" r="0.5" fill="rgba(255,255,255,0.1)"/><circle cx="40" cy="80" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .hero-content {
+            color: white;
+            z-index: 2;
+            position: relative;
+        }
+        
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            background: linear-gradient(45deg, #ffffff, #f0f0f0);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero .subheadline {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            max-width: 600px;
+        }
+        
+        .cta-primary {
+            display: inline-block;
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 18px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.3);
+        }
+        
+        .cta-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 107, 107, 0.4);
+        }
+        
+        /* Problem Section */
+        .problem-section {
+            padding: 100px 0;
+            background: #f8fafc;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #1e293b;
+        }
+        
+        .pain-points {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .pain-point {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            border-left: 4px solid #ef4444;
+        }
+        
+        .pain-point h3 {
+            color: #ef4444;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        /* Solution Section */
+        .solution-section {
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .solution-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .solution-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #1e293b;
+        }
+        
+        .solution-highlight {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 2rem;
+            border-radius: 20px;
+            margin: 2rem 0;
+        }
+        
+        .solution-highlight h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .team-stats {
+            display: flex;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat .number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #667eea;
+        }
+        
+        .stat .label {
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+        
+        /* Framework Section */
+        .framework-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            color: white;
+        }
+        
+        .framework-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .performance-loop {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .loop-step {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .loop-step:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.15);
+        }
+        
+        .step-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #60a5fa;
+            margin-bottom: 1rem;
+        }
+        
+        .loop-step h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* Case Studies Section */
+        .case-studies-section {
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .case-studies {
+            display: grid;
+            gap: 3rem;
+            margin: 3rem 0;
+        }
+        
+        .case-study {
+            background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+            border-radius: 20px;
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .case-study::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #10b981, #059669);
+        }
+        
+        .case-study-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .client-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e293b;
+        }
+        
+        .case-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .metric {
+            text-align: center;
+            padding: 1rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #10b981;
+            display: block;
+        }
+        
+        .metric-label {
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+        
+        /* Tech Stack */
+        .tech-stack {
+            padding: 80px 0;
+            background: #f8fafc;
+        }
+        
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .tech-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            font-weight: 600;
+            color: #475569;
+        }
+        
+        /* Final CTA Section */
+        .final-cta {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .final-cta h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .final-cta p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .cta-secondary {
+            display: inline-block;
+            background: white;
+            color: #667eea;
+            padding: 20px 50px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .cta-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .solution-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .case-study-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .team-stats {
+                justify-content: center;
+            }
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-on-scroll {
+            animation: fadeInUp 0.8s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content animate-on-scroll">
+                <h1>Performance Marketing That Moves Metrics</h1>
+                <p class="subheadline">We don't chase impressions. We pursue outcomes. Ready to turn your ad spend into a growth engine?</p>
+                <a href="#contact" class="cta-primary">Let's Talk Growth</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Your Marketing Budget Deserves Better</h2>
+                <p>Sound familiar? You're not alone. Most brands are drowning in data but starving for results.</p>
+            </div>
+            <div class="pain-points">
+                <div class="pain-point">
+                    <h3>💸 Wasted Ad Spend</h3>
+                    <p>Throwing money at platforms without clear attribution or ROI visibility. Your CFO isn't happy, and neither are you.</p>
+                </div>
+                <div class="pain-point">
+                    <h3>📊 Data Confusion</h3>
+                    <p>Swimming in metrics but can't connect the dots between campaigns and actual business growth. What's working? What isn't?</p>
+                </div>
+                <div class="pain-point">
+                    <h3>🎯 Targeting Guesswork</h3>
+                    <p>Generic audiences and spray-and-pray tactics. Your message is getting lost in the noise, reaching everyone but converting no one.</p>
+                </div>
+            </div>
+            <div style="text-align: center; padding: 2rem; background: white; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.1);">
+                <h3 style="color: #1e293b; margin-bottom: 1rem;">Here's the reality:</h3>
+                <p style="font-size: 1.1rem; color: #64748b;">You need a partner who treats your budget like their own. Someone who obsesses over every click, conversion, and customer. That's where we come in.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="solution-section">
+        <div class="container">
+            <div class="solution-content">
+                <div class="solution-text">
+                    <h2>Meet Birdie & Partners</h2>
+                    <p>We're not your typical agency. We're your growth partner, operating from the heart of Dubai across MENA and GCC markets.</p>
+                    
+                    <div class="solution-highlight">
+                        <h3>"We're not your agency. We're your growth partner."</h3>
+                        <p>Every campaign we build is designed with one goal: moving your business metrics. Not vanity metrics. Not industry awards. Real, measurable growth.</p>
+                    </div>
+                    
+                    <div class="team-stats">
+                        <div class="stat">
+                            <div class="number">18+</div>
+                            <div class="label">Years of Experience</div>
+                        </div>
+                        <div class="stat">
+                            <div class="number">700%</div>
+                            <div class="label">Sales Growth Delivered</div>
+                        </div>
+                        <div class="stat">
+                            <div class="number">280M+</div>
+                            <div class="label">Impressions Generated</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="solution-features">
+                    <div style="background: #f8fafc; padding: 2rem; border-radius: 16px;">
+                        <h3 style="margin-bottom: 1.5rem; color: #1e293b;">Our Core Services</h3>
+                        <div style="space-y: 1rem;">
+                            <div style="margin-bottom: 1rem;">
+                                <strong>Performance Marketing</strong><br>
+                                <small style="color: #64748b;">Strategic media buying that drives measurable results</small>
+                            </div>
+                            <div style="margin-bottom: 1rem;">
+                                <strong>Brand Strategy</strong><br>
+                                <small style="color: #64748b;">Data-led positioning and conversion-focused creative</small>
+                            </div>
+                            <div style="margin-bottom: 1rem;">
+                                <strong>Development & Solutions</strong><br>
+                                <small style="color: #64748b;">Technology that amplifies campaign performance</small>
+                            </div>
+                            <div>
+                                <strong>Production & Creative</strong><br>
+                                <small style="color: #64748b;">Content that converts across all platforms</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Framework Section -->
+    <section class="framework-section">
+        <div class="container">
+            <h2>The Birdie Performance Loop</h2>
+            <p style="text-align: center; font-size: 1.2rem; margin-bottom: 3rem; opacity: 0.9;">Our proven 6-step methodology that turns ad spend into predictable growth</p>
+            
+            <div class="performance-loop">
+                <div class="loop-step">
+                    <div class="step-number">01</div>
+                    <h3>Define the Objective</h3>
+                    <p>Revenue, signups, CPA, ROAS — we start with your end goal and work backwards.</p>
+                </div>
+                <div class="loop-step">
+                    <div class="step-number">02</div>
+                    <h3>Map Audiences</h3>
+                    <p>Behavioral + intent + contextual data to build laser-focused audience segments.</p>
+                </div>
+                <div class="loop-step">
+                    <div class="step-number">03</div>
+                    <h3>Plan Channels</h3>
+                    <p>Strategic platform mix based on your customer journey and business objectives.</p>
+                </div>
+                <div class="loop-step">
+                    <div class="step-number">04</div>
+                    <h3>Build Creative</h3>
+                    <p>Thumb-stopping, platform-native content designed to convert, not just impress.</p>
+                </div>
+                <div class="loop-step">
+                    <div class="step-number">05</div>
+                    <h3>Execute & Optimize</h3>
+                    <p>Weekly performance sprints with rule-based automation and human insights.</p>
+                </div>
+                <div class="loop-step">
+                    <div class="step-number">06</div>
+                    <h3>Measure & Scale</h3>
+                    <p>Real-time dashboards and budget reallocation to winning campaigns and creatives.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Studies Section -->
+    <section class="case-studies-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Results That Speak Volumes</h2>
+                <p>Don't just take our word for it. Here's how we've moved the needle for our partners:</p>
+            </div>
+            
+            <div class="case-studies">
+                <div class="case-study">
+                    <div class="case-study-header">
+                        <div class="client-name">Powder Beauty</div>
+                        <div style="color: #64748b; font-weight: 600;">E-Commerce Transformation</div>
+                    </div>
+                    <p style="margin-bottom: 2rem;"><strong>Challenge:</strong> Transform DTC sales through strategic brand positioning and performance marketing</p>
+                    <div class="case-metrics">
+                        <div class="metric">
+                            <span class="metric-value">700%</span>
+                            <span class="metric-label">Sales Growth</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value">$25K→$200K</span>
+                            <span class="metric-label">Monthly Revenue</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value">Multi-Channel</span>
+                            <span class="metric-label">Campaign Strategy</span>
+                        </div>
+                    </div>
+                    <p><em>Powerful brand strategy + targeted campaigns + website optimization delivered explosive growth.</em></p>
+                </div>
+                
+                <div class="case-study">
+                    <div class="case-study-header">
+                        <div class="client-name">EduPloyment</div>
+                        <div style="color: #64748b; font-weight: 600;">User Acquisition at Scale</div>
+                    </div>
+                    <p style="margin-bottom: 2rem;"><strong>Challenge:</strong> Drive app downloads and engagement across eight diverse markets</p>
+                    <div class="case-metrics">
+                        <div class="metric">
+                            <span class="metric-value">280M+</span>
+                            <span class="metric-label">Impressions Generated</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value">Lower</span>
+                            <span class="metric-label">Cost-Per-Install</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value">Higher</span>
+                            <span class="metric-label">User Retention</span>
+                        </div>
+                    </div>
+                    <p><em>Refined strategies + enhanced engagement + multi-market approach drove sustainable growth.</em></p>
+                </div>
+                
+                <div class="case-study">
+                    <div class="case-study-header">
+                        <div class="client-name">ACWA Power</div>
+                        <div style="color: #64748b; font-weight: 600;">Saudi National Day Campaign</div>
+                    </div>
+                    <p style="margin-bottom: 2rem;"><strong>Challenge:</strong> Create national impact through powerful storytelling and multi-platform engagement</p>
+                    <div class="case-metrics">
+                        <div class="metric">
+                            <span class="metric-value">33M+</span>
+                            <span class="metric-label">Video Impressions</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value">Multi-Platform</span>
+                            <span class="metric-label">Engagement</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value">National</span>
+                            <span class="metric-label">Pride Sparked</span>
+                        </div>
+                    </div>
+                    <p><em>Strategic storytelling + cultural insight + performance marketing created massive reach and engagement.</em></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section class="tech-stack">
+        <div class="container">
+            <div class="section-header">
+                <h2>Built for Performance</h2>
+                <p>We leverage cutting-edge tools and platforms to maximize your ROI</p>
+            </div>
+            <div class="tech-grid">
+                <div class="tech-item">Google Ads & Performance Max</div>
+                <div class="tech-item">Meta Business Suite</div>
+                <div class="tech-item">TikTok Ads Manager</div>
+                <div class="tech-item">LinkedIn Campaign Manager</div>
+                <div class="tech-item">Snapchat Ads</div>
+                <div class="tech-item">Google Analytics 4</div>
+                <div class="tech-item">Looker Studio</div>
+                <div class="tech-item">Funnel.io</div>
+                <div class="tech-item">VWO Testing</div>
+                <div class="tech-item">DV360</div>
+                <div class="tech-item">Criteo</div>
+                <div class="tech-item">Attribution Modeling</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="final-cta" id="contact">
+        <div class="container">
+            <h2>Let's Build Your Growth Engine</h2>
+            <p>Ready to turn your marketing budget into predictable revenue? Let's talk strategy.</p>
+            <a href="mailto:hello@birdieandpartners.com" class="cta-secondary">Schedule a Strategy Session</a>
+            <p style="margin-top: 2rem; font-size: 1rem; opacity: 0.8;">
+                📧 hello@birdieandpartners.com<br>
+                📱 Book a call: +971-XX-XXX-XXXX<br>
+                🌍 Dubai, UAE | Serving MENA & GCC
+            </p>
+        </div>
+    </section>
+
+    <script>
+        // Simple scroll animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections for animation
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'all 0.8s ease-out';
+            observer.observe(section);
+        });
+
+        // Hero section should be visible immediately
+        document.querySelector('.hero').style.opacity = '1';
+        document.querySelector('.hero').style.transform = 'translateY(0)';
+    </script>
+</body>
+</html>
